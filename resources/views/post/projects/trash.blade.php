@@ -1,11 +1,11 @@
-@extends('layouts.app')
+@extends('post.layouts.app')
 
 @section('title', 'Trash Project - Portfolio')
 
 @section('content')
     <h1>Trash Project</h1>
 
-    <a href="{{ route('projects.index') }}" class="btn" style="background-color: #6c757d; color: white; margin-bottom: 20px;">Kembali ke Daftar</a>
+    <a href="{{ route('post.projects.index') }}" class="btn" style="background-color: #6c757d; color: white; margin-bottom: 20px;">Kembali ke Daftar</a>
 
     <table>
         <thead>
@@ -26,13 +26,13 @@
                     <td>{{ $project->deleted_at }}</td>
                     <td>
                         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                            <form action="{{ route('projects.restore', $project->id) }}" method="POST">
+                            <form action="{{ route('post.projects.restore', $project->id) }}" method="POST">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="btn btn-success" style="padding: 6px 12px; font-size: 13px;">Restore</button>
                             </form>
 
-                            <form action="{{ route('projects.force-delete', $project->id) }}" method="POST" class="force-delete-form">
+                            <form action="{{ route('post.projects.force-delete', $project->id) }}" method="POST" class="force-delete-form">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn" style="background-color: #dc3545; color: white; padding: 6px 12px; font-size: 13px;">Hapus Permanen</button>

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('post.layouts.app')
 
 @section('title', 'Edit Project - Portfolio')
 
@@ -16,7 +16,8 @@
 @endif
 
 <div class="form-container">
-    <form action="{{ route('projects.update', $project->id) }}" method="POST">
+    {{-- enctype wajib agar file ikut terkirim --}}
+    <form action="{{ route('post.projects.update', $project->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -38,9 +39,20 @@
             </select>
         </div>
 
+        <div class="form-group">
+            <label for="thumbnail">Thumbnail (kosongkan kalau tidak diganti)</label>
+            @if($project->thumbnail)
+                <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->title }}" style="display: block; max-width: 240px; border-radius: 4px; margin-bottom: 8px;">
+            @endif
+            <input type="file" name="thumbnail" id="thumbnail" accept="image/*">
+            @error('thumbnail')
+                <p style="color: #dc3545; font-size: 14px;">{{ $message }}</p>
+            @enderror
+        </div>
+
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-            <a href="{{ route('projects.index') }}" class="btn" style="background-color: #6c757d; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px;">Batal</a>
+            <a href="{{ route('post.projects.index') }}" class="btn" style="background-color: #6c757d; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px;">Batal</a>
             
             <!-- Form Delete yang disatukan layoutnya -->
             <button type="button" onclick="confirmDelete()" class="btn" style="background-color: #dc3545; color: white; border: none; cursor: pointer; padding: 6px 12px; border-radius: 4px;">Hapus</button>
@@ -48,7 +60,7 @@
     </form>
 
     <!-- Form Delete Tersembunyi untuk eksekusi SweetAlert -->
-    <form id="delete-form" action="{{ route('projects.destroy', $project->id) }}" method="POST" style="display: none;">
+    <form id="delete-form" action="{{ route('post.projects.destroy', $project->id) }}" method="POST" style="display: none;">
         @csrf
         @method('DELETE')
     </form>

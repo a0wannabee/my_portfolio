@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Project;
 
 class ProjectController extends Controller
@@ -39,7 +40,7 @@ class ProjectController extends Controller
         $trashedProjects = Project::onlyTrashed()->count();
         $latestProject = Project::latest()->orderByDesc('id')->first();
 
-        return view('projects.index', compact(
+        return view('post.projects.index', compact(
             'projects',
             'totalProjects',
             'publishedProjects',
@@ -51,7 +52,7 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return view('projects.create');
+        return view('post.projects.create');
     }
 
     public function store(Request $request)
@@ -60,12 +61,19 @@ class ProjectController extends Controller
             'title' => 'required|string|min:5|max:200',
             'description' => 'required|string|min:10',
             'status' => 'required|in:draft,published',
+            // max:2048 = 2048 KB (sekitar 2 MB)
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        // Simpan file ke disk public, yang disimpan di database hanya path-nya
+        if ($request->hasFile('thumbnail')) {
+            $validatedData['thumbnail'] = $request->file('thumbnail')->store('projects/thumbnails', 'public');
+        }
 
         // Aman, hanya field yang sudah divalidasi
         Project::create($validatedData);
 
-        return redirect()->route('projects.index')->with('success', 'Data proyek berhasil ditambahkan.');
+        return redirect()->route('post.projects.index')->with('success', 'Data proyek berhasil ditambahkan.');
     }
 
     public function update(Request $request, Project $project)
@@ -74,23 +82,35 @@ class ProjectController extends Controller
             'title' => 'required|string|min:5|max:200',
             'description' => 'required|string|min:10',
             'status' => 'required|in:draft,published',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        if ($request->hasFile('thumbnail')) {
+            // Hapus file lama dulu agar tidak menumpuk di storage
+            if ($project->thumbnail) {
+                Storage::disk('public')->delete($project->thumbnail);
+            }
+            $validatedData['thumbnail'] = $request->file('thumbnail')->store('projects/thumbnails', 'public');
+        }
 
         $project->update($validatedData);
 
-        return redirect()->route('projects.index')->with('success', 'Project Berhasil Diperbarui!');
+        return redirect()->route('post.projects.index')->with('success', 'Project Berhasil Diperbarui!');
     }
 
     // Menampilkan Halaman Detail Project
     public function show(Project $project)
     {
-        return view('projects.show', compact('project'));
+        // Ambil gambar gallery sekalian
+        $project->load('images');
+
+        return view('post.projects.show', compact('project'));
     }
 
     // Menampilkan Halaman Form Edit Project
     public function edit(Project $project)
     {
-        return view('projects.edit', compact('project'));
+        return view('post.projects.edit', compact('project'));
     }
 
     // Menghapus Project (soft delete, pindah ke trash)
@@ -98,7 +118,7 @@ class ProjectController extends Controller
     {
         $project->delete();
 
-        return redirect()->route('projects.index')->with('success', 'Project dipindahkan ke trash.');
+        return redirect()->route('post.projects.index')->with('success', 'Project dipindahkan ke trash.');
     }
 
     // Menampilkan Project yang sudah di-soft delete
@@ -106,7 +126,7 @@ class ProjectController extends Controller
     {
         $projects = Project::onlyTrashed()->latest('deleted_at')->paginate(10);
 
-        return view('projects.trash', compact('projects'));
+        return view('post.projects.trash', compact('projects'));
     }
 
     // Mengembalikan Project dari trash
@@ -115,15 +135,25 @@ class ProjectController extends Controller
         $project = Project::onlyTrashed()->findOrFail($id);
         $project->restore();
 
-        return redirect()->route('projects.trash')->with('success', 'Project berhasil dipulihkan.');
+        return redirect()->route('post.projects.trash')->with('success', 'Project berhasil dipulihkan.');
     }
 
     // Menghapus Project secara permanen
     public function forceDelete($id)
     {
-        $project = Project::onlyTrashed()->findOrFail($id);
-        $project->forceDelete();
+        $project = Project::onlyTrashed()->with('images')->findOrFail($id);
 
-        return redirect()->route('projects.trash')->with('success', 'Project berhasil dihapus permanen.');
+        // File baru dihapus di sini (bukan di destroy), karena soft delete masih bisa di-restore
+        if ($project->thumbnail) {
+            Storage::disk('public')->delete($project->thumbnail);
+        }
+        foreach ($project->images as $image) {
+            Storage::disk('public')->delete($image->image);
+        }
+
+        $project->technologies()->detach();
+        $project->forceDelete(); // baris project_images ikut hilang (cascadeOnDelete)
+
+        return redirect()->route('post.projects.trash')->with('success', 'Project berhasil dihapus permanen.');
     }
 }

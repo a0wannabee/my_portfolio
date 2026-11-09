@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use App\Models\Project;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -28,6 +29,8 @@ class ProjectFactory extends Factory
 
         return [
             'title' => $judul,
+            // Slug unik (judul acak bisa kembar), tetap terisi walau model event dimatikan
+            'slug' => \Illuminate\Support\Str::slug($judul) . '-' . fake()->unique()->numberBetween(1, 99999),
             'description' => 'Dibangun dengan '
                 . fake()->randomElement(['Laravel', 'PHP Native', 'Bootstrap', 'MySQL'])
                 . ' untuk '
@@ -38,6 +41,8 @@ class ProjectFactory extends Factory
                     'mendukung kebutuhan pengguna sehari-hari',
                 ]) . '.',
             'status' => fake()->randomElement(['draft', 'published']),
+            // Kategori acak dari tabel categories (null kalau belum di-seed)
+            'category_id' => Category::inRandomOrder()->value('id'),
         ];
     }
 }

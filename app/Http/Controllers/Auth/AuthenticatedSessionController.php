@@ -28,7 +28,8 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('projects.index', absolute: false));
+        // Setelah login langsung ke dashboard
+        return redirect()->intended(route('post.dashboard', absolute: false));
     }
 
     /**

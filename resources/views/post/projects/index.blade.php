@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('post.layouts.app')
 
 @section('title', 'Daftar Project - Portfolio')
 
@@ -16,12 +16,12 @@
     </p>
 
     <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-        <a href="{{ route('projects.create') }}" class="btn btn-primary">Tambah Project Baru</a>
-        <a href="{{ route('projects.trash') }}" class="btn" style="background-color: #6c757d; color: white;">Trash</a>
+        <a href="{{ route('post.projects.create') }}" class="btn btn-primary">Tambah Project Baru</a>
+        <a href="{{ route('post.projects.trash') }}" class="btn" style="background-color: #6c757d; color: white;">Trash</a>
     </div>
 
     <!-- Pencarian & filter status (Local Scope) -->
-    <form action="{{ route('projects.index') }}" method="GET" style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <form action="{{ route('post.projects.index') }}" method="GET" style="display: flex; gap: 10px; flex-wrap: wrap;">
         <input type="text" name="search" placeholder="Cari judul project..." value="{{ request('search') }}" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
         <select name="status" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
             <option value="">Semua Status</option>
@@ -35,7 +35,7 @@
         </select>
         <button type="submit" class="btn btn-primary">Cari</button>
         @if(request()->hasAny(['search', 'status', 'per_page']))
-            <a href="{{ route('projects.index') }}" class="btn" style="background-color: #6c757d; color: white;">Reset</a>
+            <a href="{{ route('post.projects.index') }}" class="btn" style="background-color: #6c757d; color: white;">Reset</a>
         @endif
     </form>
 
@@ -59,8 +59,8 @@
                     <td>{{ ucfirst($project->status) }}</td>
                     <td>{{ $project->created_at?->format('d M Y') }}</td>
                     <td>
-                        <a href="{{ route('projects.show', $project->id) }}" class="btn btn-detail">Detail</a>
-                        <a href="{{ route('projects.edit', $project->id) }}" class="btn btn-detail">Edit</a>
+                        <a href="{{ route('post.projects.show', $project->id) }}" class="btn btn-detail">Detail</a>
+                        <a href="{{ route('post.projects.edit', $project->id) }}" class="btn btn-detail">Edit</a>
                     </td>
                 </tr>
             @empty

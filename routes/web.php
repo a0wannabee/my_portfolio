@@ -1,8 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AvatarController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectGalleryController;
 
 // Halaman publik, bisa dibuka tanpa login
 Route::get('/', function () {
@@ -17,11 +21,25 @@ Route::get('/education', function () {
     return view('education');
 })->name('education');
 
-// Wajib login: URL jadi /post/..., nama route tetap projects.* agar view dan controller tidak perlu diubah
-Route::prefix('post')->middleware('auth')->group(function () {
+Route::get('/experience', function () {
+    return view('experience');
+})->name('experience');
+
+// Daftar project publik (hanya yang published) + gallery
+Route::get('/projects', [PortfolioController::class, 'index'])->name('portfolio.index');
+// Detail project publik berdasarkan slug
+Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
+
+// Wajib login: URL /post/..., nama route post.* (sesuai modul)
+Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
+    // Dashboard ringkasan data, bisa dibuka semua user yang login
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
     Route::get('/profile-saya', function () {
-        return view('profile-saya');
+        return view('post.profile-saya');
     })->name('profile.saya');
+    // Upload foto profil
+    Route::patch('/profile-saya/avatar', [AvatarController::class, 'update'])->name('profile.avatar');
 
     // Kelola project hanya untuk admin (auth dulu, baru admin)
     Route::middleware('admin')->group(function () {
@@ -32,13 +50,13 @@ Route::prefix('post')->middleware('auth')->group(function () {
 
         // Mengubah rute projects agar terhubung ke ProjectController (Mendukung Index, Create, Store, Show, Edit, Update, Destroy)
         Route::resource('projects', ProjectController::class);
+
+        // Gallery project: upload banyak gambar, edit caption, dan hapus per gambar
+        Route::post('/projects/{project}/images', [ProjectGalleryController::class, 'store'])->name('projects.images.store');
+        Route::put('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'update'])->name('projects.images.update');
+        Route::delete('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'destroy'])->name('projects.images.destroy');
     });
 });
-
-// Bawaan Breeze: /dashboard diarahkan ke daftar project
-Route::get('/dashboard', function () {
-    return redirect()->route('projects.index');
-})->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
