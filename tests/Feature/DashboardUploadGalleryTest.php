@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Models\Skill;
@@ -11,7 +12,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-// Pengujian P10: dashboard, upload thumbnail/avatar, gallery, dan detail publik
 class DashboardUploadGalleryTest extends TestCase
 {
     use RefreshDatabase;
@@ -43,6 +43,7 @@ class DashboardUploadGalleryTest extends TestCase
     {
         return array_merge([
             'title' => 'Project Uji Upload',
+            'category_id' => Category::firstOrCreate(['name' => 'Web App'])->id,
             'description' => 'Deskripsi project uji upload',
             'status' => 'published',
         ], $extra);
@@ -131,25 +132,21 @@ class DashboardUploadGalleryTest extends TestCase
             ->assertRedirect();
         $this->assertSame(10, $project->images()->count());
 
-        // Gambar ke-11 ditolak
         $this->actingAs($admin)->post("/post/projects/{$project->id}/images", [
             'images' => [$this->png('g11.png', 400, 300)],
         ])->assertSessionHasErrors('images');
         $this->assertSame(10, $project->images()->count());
 
-        // Edit caption
         $image = $project->images()->first();
         $this->actingAs($admin)->put("/post/projects/{$project->id}/images/{$image->id}", [
             'caption' => 'Halaman utama',
         ])->assertRedirect();
         $this->assertSame('Halaman utama', $image->fresh()->caption);
 
-        // Gambar milik project lain tidak bisa diubah lewat URL project ini
         $other = ProjectImage::create(['project_id' => Project::factory()->create()->id, 'image' => 'x.png']);
         $this->actingAs($admin)->put("/post/projects/{$project->id}/images/{$other->id}", ['caption' => 'x'])
             ->assertNotFound();
 
-        // Hapus satu gambar: file dan baris database hilang
         $this->actingAs($admin)->delete("/post/projects/{$project->id}/images/{$image->id}")->assertRedirect();
         Storage::disk('public')->assertMissing($image->image);
         $this->assertSame(9, $project->images()->count());
@@ -167,11 +164,9 @@ class DashboardUploadGalleryTest extends TestCase
         ]);
         $gallery = $project->images()->value('image');
 
-        // Soft delete: file masih ada (bisa di-restore)
         $this->actingAs($admin)->delete("/post/projects/{$project->id}");
         Storage::disk('public')->assertExists($project->thumbnail);
 
-        // Hapus permanen: semua file ikut hilang
         $this->actingAs($admin)->delete("/post/projects/{$project->id}/force-delete");
         Storage::disk('public')->assertMissing($project->thumbnail);
         Storage::disk('public')->assertMissing($gallery);

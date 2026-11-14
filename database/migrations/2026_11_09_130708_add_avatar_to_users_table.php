@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Path foto profil user (file fisik di storage/app/public/avatars)
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {

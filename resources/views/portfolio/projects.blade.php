@@ -5,29 +5,65 @@
 @section('content')
     <h1>Projects</h1>
 
-    @forelse($projects as $project)
-        <div class="project-public">
-            <h2 style="margin-top: 0;">{{ $project->title }}</h2>
+    {{-- Form GET: semua pilihan masuk ke URL sebagai query string --}}
+    <form method="GET" action="{{ route('portfolio.index') }}" class="filter-bar">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari project...">
 
-            @if($project->thumbnail)
-                <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->title }}" class="thumb-lg">
-            @endif
+        <select name="category">
+            <option value="">Semua kategori</option>
+            @foreach ($categories as $c)
+                <option value="{{ $c->slug }}" @selected(request('category') === $c->slug)>{{ $c->name }}</option>
+            @endforeach
+        </select>
 
-            <p>{{ $project->description }}</p>
+        <select name="technology">
+            <option value="">Semua teknologi</option>
+            @foreach ($technologies as $t)
+                <option value="{{ $t->slug }}" @selected(request('technology') === $t->slug)>{{ $t->name }}</option>
+            @endforeach
+        </select>
 
-            @if($project->images->isNotEmpty())
-                <div class="gallery-grid">
-                    @foreach($project->images as $img)
-                        <div class="gallery-item">
-                            <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $img->caption ?? $project->title }}">
-                        </div>
-                    @endforeach
+        <select name="sort">
+            <option value="terbaru" @selected(request('sort', 'terbaru') === 'terbaru')>Terbaru</option>
+            <option value="terlama" @selected(request('sort') === 'terlama')>Terlama</option>
+            <option value="az" @selected(request('sort') === 'az')>Judul A-Z</option>
+            <option value="tanggal" @selected(request('sort') === 'tanggal')>Tanggal project</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Cari</button>
+        @if (request()->hasAny(['search', 'category', 'technology', 'sort']))
+            <a href="{{ route('portfolio.index') }}" class="btn btn-secondary">Reset</a>
+        @endif
+    </form>
+
+    <p class="result-count">{{ $projects->total() }} hasil ditemukan</p>
+
+    <div class="project-grid">
+        @forelse ($projects as $project)
+            <div class="project-card">
+                @if ($project->thumbnail)
+                    <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->title }}" class="project-card-img">
+                @endif
+                <div class="project-card-body">
+                    <h2><a href="{{ route('portfolio.show', $project) }}">{{ $project->title }}</a></h2>
+                    <p class="project-card-meta">
+                        {{ $project->category?->name ?? 'Tanpa kategori' }}
+                        @if ($project->project_date)
+                            &middot; {{ $project->project_date->format('d M Y') }}
+                        @endif
+                    </p>
+                    <p>{{ $project->short_description ?? Str::limit($project->description, 90) }}</p>
+                    <div class="tech-list">
+                        @foreach ($project->technologies as $tech)
+                            <span class="tech-badge">{{ $tech->name }}</span>
+                        @endforeach
+                    </div>
                 </div>
-            @endif
-        </div>
-    @empty
-        <p>Belum ada project yang dipublikasikan.</p>
-    @endforelse
+            </div>
+        @empty
+            <p>Tidak ada project yang cocok.</p>
+        @endforelse
+    </div>
 
     {{ $projects->links('vendor.pagination.portfolio') }}
 @endsection

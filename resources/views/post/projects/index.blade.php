@@ -22,7 +22,7 @@
 
     <!-- Pencarian & filter status (Local Scope) -->
     <form action="{{ route('post.projects.index') }}" method="GET" style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <input type="text" name="search" placeholder="Cari judul project..." value="{{ request('search') }}" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
+        <input type="text" name="search" placeholder="Cari judul atau deskripsi..." value="{{ request('search') }}" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
         <select name="status" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
             <option value="">Semua Status</option>
             <option value="published" @selected(request('status') === 'published')>Published</option>
@@ -39,12 +39,15 @@
         @endif
     </form>
 
+    <p class="result-count" style="margin-top: 12px;">{{ $projects->total() }} hasil ditemukan</p>
+
     <table>
         <thead>
             <tr>
                 <th style="width: 6%;">No</th>
                 <th style="width: 24%;">Judul Project</th>
-                <th style="width: 35%;">Deskripsi</th>
+                <th style="width: 15%;">Kategori</th>
+                <th style="width: 20%;">Deskripsi</th>
                 <th style="width: 10%;">Status</th>
                 <th style="width: 15%;">Tanggal</th>
                 <th style="width: 10%;">Aksi</th>
@@ -55,7 +58,8 @@
                 <tr>
                     <td>{{ $projects->firstItem() + $index }}</td>
                     <td>{{ $project->title }}</td>
-                    <td>{{ Str::limit($project->description, 50) }}</td>
+                    <td>{{ $project->category?->name ?? '-' }}</td>
+                    <td>{{ Str::limit($project->short_description ?? $project->description, 50) }}</td>
                     <td>{{ ucfirst($project->status) }}</td>
                     <td>{{ $project->created_at?->format('d M Y') }}</td>
                     <td>
@@ -65,7 +69,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" style="text-align: center; color: #777;">Belum ada data project.</td>
+                    <td colspan="7" style="text-align: center; color: #777;">Tidak ada project yang cocok.</td>
                 </tr>
             @endforelse
         </tbody>

@@ -5,7 +5,6 @@
 @section('content')
     <h1>Dashboard</h1>
 
-    {{-- Kartu statistik pakai komponen x-stat-card --}}
     <div class="stat-grid">
         <x-stat-card label="Projects" :value="$totalProjects" />
         <x-stat-card label="Categories" :value="$totalCategories" />
@@ -34,7 +33,6 @@
             @foreach($categories as $category)
                 <tr>
                     <td>{{ $category->name }}</td>
-                    {{-- projects_count dibuat otomatis oleh withCount() --}}
                     <td>{{ $category->projects_count }}</td>
                 </tr>
             @endforeach

@@ -36,7 +36,6 @@ class DatabaseSeeder extends Seeder
 
         // RandomProjectSeeder (25 data acak via factory) bisa dijalankan terpisah:
         // php artisan db:seed --class=RandomProjectSeeder
-        // Kategori & teknologi dulu, karena project butuh category_id dan pivot technology
         $this->call([
             CategorySeeder::class,
             TechnologySeeder::class,

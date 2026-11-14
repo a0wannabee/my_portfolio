@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Kolom thumbnail hanya menyimpan PATH file, file fisiknya di storage/app/public
     public function up(): void
     {
         Schema::table('projects', function (Blueprint $table) {

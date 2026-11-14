@@ -380,3 +380,109 @@ a.page-link:hover {
     padding: 20px;
     margin-bottom: 24px;
 }
+
+/* P11: search, filter, dan sorting halaman Projects */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.filter-bar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    text-decoration: none;
+}
+
+main .result-count {
+    color: #555;
+    font-size: 14px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.project-card-img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.project-card-body {
+    padding: 14px 16px;
+}
+
+main .project-card-body h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.project-card-body h2 a {
+    color: #111;
+    text-decoration: none;
+}
+
+.project-card-body h2 a:hover {
+    color: #2563eb;
+}
+
+main .project-card-meta {
+    color: #6c757d;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+main .project-card-body p {
+    font-size: 14px;
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tech-badge {
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.project-links {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0 20px;
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}

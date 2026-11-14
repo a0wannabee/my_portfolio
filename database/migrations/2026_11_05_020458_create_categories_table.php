@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Tabel kategori project
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {

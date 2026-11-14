@@ -8,19 +8,17 @@ use Illuminate\Support\Str;
 
 return new class extends Migration
 {
-    // Slug untuk URL publik /projects/{slug}
     public function up(): void
     {
         Schema::table('projects', function (Blueprint $table) {
             $table->string('slug')->nullable()->unique()->after('title');
         });
 
-        // Isi slug untuk project yang sudah ada (termasuk yang di trash)
         $used = [];
         foreach (DB::table('projects')->orderBy('id')->get(['id', 'title']) as $project) {
             $slug = Str::slug($project->title) ?: 'project';
             if (in_array($slug, $used, true)) {
-                $slug .= '-' . $project->id; // judul kembar: tambah id agar tetap unik
+                $slug .= '-' . $project->id;
             }
             $used[] = $slug;
             DB::table('projects')->where('id', $project->id)->update(['slug' => $slug]);

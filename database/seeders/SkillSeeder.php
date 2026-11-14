@@ -7,7 +7,6 @@ use Illuminate\Database\Seeder;
 
 class SkillSeeder extends Seeder
 {
-    // updateOrCreate: kalau skill sudah ada, level-nya diperbarui
     public function run(): void
     {
         $skills = [

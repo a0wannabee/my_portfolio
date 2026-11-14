@@ -7,6 +7,10 @@
     <h1 style="margin-top: 0; margin-bottom: 10px;">{{ $project->title }}</h1>
     <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 20px;">
         Tanggal Dibuat: {{ $project->created_at }}
+        &middot; Kategori: {{ $project->category?->name ?? '-' }}
+        @if($project->technologies->isNotEmpty())
+            &middot; Teknologi: {{ $project->technologies->pluck('name')->join(', ') }}
+        @endif
     </p>
 
     @if($project->thumbnail)
@@ -17,7 +21,6 @@
         {{ $project->description }}
     </div>
 
-    {{-- Gallery: upload banyak gambar + hapus per gambar --}}
     <h2>Gallery</h2>
 
     @error('images')
@@ -39,7 +42,6 @@
                 <div class="gallery-item">
                     <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $img->caption ?? $project->title }}">
                     <div class="gallery-item-body">
-                        {{-- Latihan: edit caption (route PUT) --}}
                         <form action="{{ route('post.projects.images.update', [$project, $img]) }}" method="POST" style="display: flex; gap: 6px; margin-bottom: 6px;">
                             @csrf
                             @method('PUT')

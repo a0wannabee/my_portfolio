@@ -15,7 +15,6 @@
     <p><strong>Role:</strong> {{ Auth::user()->role ?? '-' }}</p>
     <p><strong>Terdaftar sejak:</strong> {{ Auth::user()->created_at->format('d M Y') }}</p>
 
-    {{-- Upload foto profil: enctype wajib agar file ikut terkirim --}}
     <div class="form-container">
         <form action="{{ route('post.profile.avatar') }}" method="POST" enctype="multipart/form-data">
             @csrf

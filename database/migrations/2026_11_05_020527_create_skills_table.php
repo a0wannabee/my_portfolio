@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Tabel skill, level dalam persen (0-100)
     public function up(): void
     {
         Schema::create('skills', function (Blueprint $table) {

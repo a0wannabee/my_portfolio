@@ -4,16 +4,17 @@ namespace Database\Seeders;
 
 use App\Models\Technology;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class TechnologySeeder extends Seeder
 {
-    // firstOrCreate agar aman dijalankan berulang (tidak dobel)
     public function run(): void
     {
         $technologies = ['Laravel', 'PHP', 'MySQL', 'SQLite', 'JavaScript', 'Bootstrap', 'Tailwind CSS', 'Flutter'];
 
         foreach ($technologies as $name) {
-            Technology::firstOrCreate(['name' => $name]);
+            // slug diisi manual karena DatabaseSeeder memakai WithoutModelEvents
+            Technology::updateOrCreate(['name' => $name], ['slug' => Str::slug($name)]);
         }
     }
 }

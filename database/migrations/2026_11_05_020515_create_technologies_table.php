@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Tabel teknologi yang dipakai project
     public function up(): void
     {
         Schema::create('technologies', function (Blueprint $table) {

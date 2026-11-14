@@ -16,7 +16,6 @@
 @endif
 
 <div class="form-container">
-    {{-- enctype wajib agar file ikut terkirim --}}
     <form action="{{ route('post.projects.update', $project->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
@@ -24,6 +23,21 @@
         <div class="form-group">
             <label for="title">Judul Project</label>
             <input type="text" name="title" id="title" required value="{{ old('title', $project->title) }}">
+        </div>
+
+        <div class="form-group">
+            <label for="category_id">Kategori</label>
+            <select name="category_id" id="category_id" required style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="">-- Pilih kategori --</option>
+                @foreach($categories as $c)
+                    <option value="{{ $c->id }}" @selected((string) old('category_id', $project->category_id) === (string) $c->id)>{{ $c->name }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="short_description">Deskripsi Singkat (tampil di card)</label>
+            <input type="text" name="short_description" id="short_description" maxlength="255" value="{{ old('short_description', $project->short_description) }}">
         </div>
 
         <div class="form-group">
@@ -37,6 +51,40 @@
                 <option value="draft" @selected(old('status', $project->status) === 'draft')>Draft</option>
                 <option value="published" @selected(old('status', $project->status) === 'published')>Published</option>
             </select>
+        </div>
+
+        <div class="form-group">
+            <label for="project_date">Tanggal Project</label>
+            <input type="date" name="project_date" id="project_date" value="{{ old('project_date', $project->project_date?->format('Y-m-d')) }}">
+        </div>
+
+        <div class="form-group">
+            <label>Teknologi</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                @foreach($technologies as $t)
+                    <label style="font-weight: normal;">
+                        <input type="checkbox" name="technologies[]" value="{{ $t->id }}" @checked(in_array($t->id, old('technologies', $project->technologies->pluck('id')->all())))>
+                        {{ $t->name }}
+                    </label>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label style="font-weight: normal;">
+                <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $project->is_featured))>
+                Jadikan project unggulan
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label for="project_url">URL Project</label>
+            <input type="url" name="project_url" id="project_url" placeholder="https://..." value="{{ old('project_url', $project->project_url) }}">
+        </div>
+
+        <div class="form-group">
+            <label for="repository_url">URL Repository</label>
+            <input type="url" name="repository_url" id="repository_url" placeholder="https://github.com/..." value="{{ old('repository_url', $project->repository_url) }}">
         </div>
 
         <div class="form-group">

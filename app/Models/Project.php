@@ -15,13 +15,22 @@ class Project extends Model
     protected $fillable = [
         'title',
         'slug',
+        'short_description',
         'description',
         'status',
         'category_id',
         'thumbnail',
+        'project_date',
+        'is_featured',
+        'project_url',
+        'repository_url',
     ];
 
-    // Slug dibuat otomatis dari judul saat project dibuat atau judulnya diubah
+    protected $casts = [
+        'project_date' => 'date',
+        'is_featured' => 'boolean',
+    ];
+
     protected static function booted(): void
     {
         static::saving(function (Project $project) {
@@ -31,7 +40,6 @@ class Project extends Model
         });
     }
 
-    // Slug unik: "judul-project", kalau sudah dipakai jadi "judul-project-2", dst
     public static function uniqueSlug(string $title, ?int $ignoreId = null): string
     {
         $base = Str::slug($title) ?: 'project';
@@ -45,19 +53,16 @@ class Project extends Model
         return $slug;
     }
 
-    // Project punya banyak gambar gallery
     public function images()
     {
         return $this->hasMany(ProjectImage::class)->orderBy('sort_order');
     }
 
-    // Project milik satu kategori
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Project pakai banyak teknologi (pivot project_technology)
     public function technologies()
     {
         return $this->belongsToMany(Technology::class);

@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Relasi project ke kategori, boleh kosong; kalau kategori dihapus jadi null
     public function up(): void
     {
         Schema::table('projects', function (Blueprint $table) {

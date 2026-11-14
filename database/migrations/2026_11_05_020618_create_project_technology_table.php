@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Tabel pivot many-to-many project <-> technology
     public function up(): void
     {
         Schema::create('project_technology', function (Blueprint $table) {
