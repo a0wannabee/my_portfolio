@@ -12,6 +12,8 @@
         <x-stat-card label="Skills" :value="$totalSkills"/>
         <x-stat-card label="Published" :value="$publishedProjects" />
         <x-stat-card label="Draft" :value="$draftProjects" />
+        <x-stat-card label="Messages" :value="$totalMessages" color="#9561e2" />
+        <x-stat-card label="Belum Dibaca" :value="$unreadMessages" color="#e3342f" />
     </div>
 
     <h2>Skill Teratas</h2>

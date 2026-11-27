@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\AvatarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PortfolioController;
@@ -28,6 +30,11 @@ Route::get('/experience', function () {
 Route::get('/projects', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
+
 Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -38,6 +45,8 @@ Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
 
     // Kelola project hanya untuk admin (auth dulu, baru admin)
     Route::middleware('admin')->group(function () {
+        Route::get('/contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
+        Route::get('/contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
         // Rute Trash (soft delete) harus didaftarkan sebelum resource agar tidak bentrok dengan projects/{project}
         Route::get('/projects/trash', [ProjectController::class, 'trash'])->name('projects.trash');
         Route::patch('/projects/{id}/restore', [ProjectController::class, 'restore'])->name('projects.restore');
