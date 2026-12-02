@@ -7,6 +7,8 @@ use App\Models\Contact;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\Technology;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -27,6 +29,13 @@ class DashboardController extends Controller
 
         $categories = Category::withCount('projects')->orderBy('name')->get();
 
+        // P13: status cache per key (Cache::has) dan jumlah job di antrean
+        $cacheStatus = collect(CacheController::KEYS)
+            ->mapWithKeys(fn ($key) => [$key => Cache::has($key)]);
+
+        $pendingJobs = DB::table('jobs')->count();
+        $failedJobs = DB::table('failed_jobs')->count();
+
         return view('post.dashboard.index', compact(
             'totalProjects',
             'totalCategories',
@@ -37,7 +46,10 @@ class DashboardController extends Controller
             'topSkills',
             'categories',
             'totalMessages',
-            'unreadMessages'
+            'unreadMessages',
+            'cacheStatus',
+            'pendingJobs',
+            'failedJobs'
         ));
     }
 }

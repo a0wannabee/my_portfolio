@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -72,6 +73,9 @@ class ProjectController extends Controller
         $project = Project::create($validatedData);
         $project->technologies()->attach($technologyIds);
 
+        // P13: data project berubah, hapus cache project unggulan
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('post.projects.index')->with('success', 'Data proyek berhasil ditambahkan.');
     }
 
@@ -94,6 +98,8 @@ class ProjectController extends Controller
         $project->update($validatedData);
         // sync(): yang tidak dicentang dilepas, yang baru dicentang ditambah
         $project->technologies()->sync($technologyIds);
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.projects.index')->with('success', 'Project Berhasil Diperbarui!');
     }
@@ -140,6 +146,8 @@ class ProjectController extends Controller
     {
         $project->delete();
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('post.projects.index')->with('success', 'Project dipindahkan ke trash.');
     }
 
@@ -156,6 +164,8 @@ class ProjectController extends Controller
     {
         $project = Project::onlyTrashed()->findOrFail($id);
         $project->restore();
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.projects.trash')->with('success', 'Project berhasil dipulihkan.');
     }

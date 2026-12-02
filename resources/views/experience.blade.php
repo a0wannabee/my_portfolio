@@ -4,11 +4,11 @@
 
 @section('content')
     <h1>Pengalaman</h1>
-    <h2>Project Portfolio Laravel</h2>
-    <p><strong>Praktikum Pemrograman Web 2</strong></p>
-    <p>Membangun website portfolio dengan Laravel: CRUD project, autentikasi, dashboard, upload thumbnail, dan gallery.</p>
-
-    <h2>Tugas Kuliah Pemrograman Web</h2>
-    <p><strong>D-IV Teknologi Rekayasa Perangkat Lunak</strong></p>
-    <p>Membuat halaman web statis dengan HTML dan CSS sebagai dasar sebelum memakai framework.</p>
+    @forelse ($experiences as $experience)
+        <h2>{{ $experience->title }}</h2>
+        <p><strong>{{ $experience->organization }}</strong>@if ($experience->period) ({{ $experience->period }})@endif</p>
+        <p>{{ $experience->description }}</p>
+    @empty
+        <p>Belum ada data pengalaman.</p>
+    @endforelse
 @endsection

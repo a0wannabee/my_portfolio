@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\Technology;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -145,6 +146,9 @@ class SearchFilterSortTest extends TestCase
         foreach (range(10, 18) as $i) {
             $this->project('Project ' . $i, [], [$this->laravel]);
         }
+
+        // P13: kategori dropdown sekarang di-cache, kosongkan agar jumlah query sebanding
+        Cache::forget('portfolio.categories');
 
         DB::enableQueryLog();
         $this->get('/projects?page=2')->assertOk();

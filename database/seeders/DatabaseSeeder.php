@@ -40,6 +40,8 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             TechnologySeeder::class,
             SkillSeeder::class,
+            ExperienceSeeder::class,
+            EducationSeeder::class,
             ProjectTableSeeder::class,
         ]);
     }

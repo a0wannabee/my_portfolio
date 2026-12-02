@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class Category extends Model
@@ -17,6 +18,15 @@ class Category extends Model
                 $model->slug = Str::slug($model->name);
             }
         });
+
+        // P13: kategori dipakai dropdown DAN card unggulan, jadi dua key dihapus
+        $forget = function () {
+            Cache::forget('portfolio.categories');
+            Cache::forget('portfolio.featured');
+        };
+
+        static::saved($forget);
+        static::deleted($forget);
     }
 
     public function projects()

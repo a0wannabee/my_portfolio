@@ -131,6 +131,9 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    // P13: Cache::remember menyimpan Collection model Eloquent. Dengan false, hasilnya
+    // kembali sebagai __PHP_Incomplete_Class dan view error. Alternatif lebih ketat:
+    // daftar class yang diizinkan.
+    'serializable_classes' => true,
 
 ];
