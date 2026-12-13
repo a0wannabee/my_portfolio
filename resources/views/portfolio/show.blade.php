@@ -1,12 +1,17 @@
 @extends('layouts.app')
 
 @section('title', $project->title . ' - Portfolio')
+@section('description', $project->short_description ?: Str::limit(strip_tags($project->description), 150))
+@if ($project->thumbnail)
+    @section('og_image', asset('storage/' . $project->thumbnail))
+@endif
 
 @section('content')
     <div class="project-public">
-        <h1 style="margin-top: 0;">{{ $project->title }}</h1>
+        <p class="label-mono mb-4">Project</p>
+        <h1>{{ $project->title }}</h1>
 
-        <p style="color: #6c757d; font-size: 14px;">
+        <p class="label-mono">
             Kategori: {{ $project->category?->name ?? '-' }}
             @if($project->technologies->isNotEmpty())
                 &middot; Teknologi: {{ $project->technologies->pluck('name')->join(', ') }}
@@ -24,7 +29,7 @@
             <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->title }}" class="thumb-lg">
         @endif
 
-        <p>{{ $project->description }}</p>
+        <p class="whitespace-pre-line">{{ $project->description }}</p>
 
         @if($project->project_url || $project->repository_url)
             <div class="project-links">
@@ -50,7 +55,7 @@
                 @endforeach
             </div>
         @else
-            <p style="color: #6c757d;">Belum ada gambar gallery.</p>
+            <p class="text-sm text-neutral-500">Belum ada gambar gallery.</p>
         @endif
     </div>
 @endsection

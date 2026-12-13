@@ -1,58 +1,159 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portfolio Achwan Anwar Hakim
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website portfolio berbasis Laravel untuk mata kuliah Praktikum Pemrograman Web Lanjut (PPW2). Pengunjung bisa melihat profil, pendidikan, pengalaman, dan daftar project (dengan search, filter, sorting). Admin mengelola project lewat dashboard.
 
-## About Laravel
+## Domain dan fitur per modul
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Modul | Fitur | Lokasi utama |
+|---|---|---|
+| P4 | Route, view, Blade layout dan component | `routes/web.php`, `resources/views` |
+| P5 | Controller dan Model | `PortfolioController`, `Project` |
+| P6 | CRUD project | `ProjectController` (`post.projects.*`) |
+| P7 | Eloquent: soft delete (trash), scope, observer | `Project`, `ProjectObserver` |
+| P8 | Seeder, factory, pagination custom | `database/seeders`, `vendor/pagination/portfolio` |
+| P9 | Autentikasi (Breeze) dan middleware admin | `routes/auth.php`, `EnsureAdmin` |
+| P10 | Dashboard, upload thumbnail, galeri, avatar | `DashboardController`, `ProjectGalleryController` |
+| P11 | Search, filter kategori/teknologi, sorting | `PortfolioController@index` |
+| P12 | REST API dan rate limiting | `routes/api.php`, `ProjectResource` |
+| P13 | Cache dan queue (job notifikasi kontak) | `Cache::remember`, `SendContactNotification` |
+| P14 | Feature test dan Docker Compose | `tests/Feature`, `Dockerfile`, `docker-compose.yml` |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/a0wannabee/my_portfolio.git
+cd my_portfolio
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Jalankan worker queue di terminal lain (`QUEUE_CONNECTION=database`):
 
-## Contributing
+```bash
+php artisan queue:work
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Akun admin contoh (dari seeder): `admin@example.com` / `password123`.
 
-## Code of Conduct
+Data contoh berisi 21 project (19 published, 2 draft): 7 project dari CV dan 14 latihan praktikum.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Endpoint API
 
-## Security Vulnerabilities
+Dibatasi `throttle:portfolio-api` (60 request per menit per IP).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Method | URL | Keterangan |
+|---|---|---|
+| GET | `/api/projects` | Daftar project published, query `search`, `category`, `page` |
+| GET | `/api/projects/{slug}` | Detail project (draft menghasilkan 404) |
+| GET | `/api/categories` | Daftar kategori |
+| GET | `/api/technologies` | Daftar teknologi |
 
-## License
+Form kontak (`POST /contact`) dibatasi 3 request per menit per IP (request ke-4 mendapat 429).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Testing
+
+```bash
+php artisan test
+```
+
+## Deployment dengan Docker Compose
+
+```bash
+cp .env.example .env        # isi DB_* dan APP_KEY, QUEUE_CONNECTION=database
+docker compose up -d --build
+docker compose exec app php artisan migrate --seed --force
+docker compose exec app php artisan storage:link
+docker compose ps           # app, queue, db harus running
+```
+
+Aplikasi tersedia di `http://localhost:8012`. Service: `app` (Apache + PHP), `queue` (`queue:work`), `db` (MariaDB).
+
+## ERD
+
+```mermaid
+erDiagram
+    users {
+        bigint id PK
+        string name
+        string email
+        string role
+        string avatar
+    }
+    categories {
+        bigint id PK
+        string name
+        string slug
+    }
+    technologies {
+        bigint id PK
+        string name
+        string slug
+    }
+    projects {
+        bigint id PK
+        string title
+        string slug
+        text description
+        string short_description
+        enum status
+        bigint category_id FK
+        string thumbnail
+        date project_date
+        boolean is_featured
+        string project_url
+        string repository_url
+        timestamp deleted_at
+    }
+    project_technology {
+        bigint project_id FK
+        bigint technology_id FK
+    }
+    project_images {
+        bigint id PK
+        bigint project_id FK
+        string image
+        string caption
+        int sort_order
+    }
+    contacts {
+        bigint id PK
+        string name
+        string email
+        string subject
+        text message
+        boolean is_read
+    }
+    skills {
+        bigint id PK
+        string name
+        tinyint level
+    }
+    experiences {
+        bigint id PK
+        string title
+        string organization
+        string period
+        text description
+    }
+    educations {
+        bigint id PK
+        string institution
+        string program
+        string period
+        text description
+    }
+
+    categories ||--o{ projects : "punya"
+    projects ||--o{ project_images : "punya galeri"
+    projects ||--o{ project_technology : ""
+    technologies ||--o{ project_technology : ""
+```
+
+## Video UAS
+
+- Video demo dan bedah kode: <isi link setelah upload>

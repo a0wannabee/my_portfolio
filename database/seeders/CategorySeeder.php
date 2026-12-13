@@ -10,7 +10,7 @@ class CategorySeeder extends Seeder
 {
     public function run(): void
     {
-        $categories = ['Web App', 'Mobile App', 'Desktop App', 'UI/UX Design', 'Data & Dashboard'];
+        $categories = ['Web App', 'Mobile App', 'Desktop App', 'UI/UX Design', 'Data & Dashboard', 'Game UI', 'IoT & Riset', 'Praktikum'];
 
         foreach ($categories as $name) {
             // slug diisi manual karena DatabaseSeeder memakai WithoutModelEvents

@@ -42,7 +42,7 @@ class DatabaseSeeder extends Seeder
             SkillSeeder::class,
             ExperienceSeeder::class,
             EducationSeeder::class,
-            ProjectTableSeeder::class,
+            CvPortfolioSeeder::class,
         ]);
     }
 }

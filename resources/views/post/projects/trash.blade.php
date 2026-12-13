@@ -5,7 +5,7 @@
 @section('content')
     <h1>Trash Project</h1>
 
-    <a href="{{ route('post.projects.index') }}" class="btn" style="background-color: #6c757d; color: white; margin-bottom: 20px;">Kembali ke Daftar</a>
+    <a href="{{ route('post.projects.index') }}" class="btn btn-secondary">Kembali ke Daftar</a>
 
     <table>
         <thead>
@@ -35,14 +35,14 @@
                             <form action="{{ route('post.projects.force-delete', $project->id) }}" method="POST" class="force-delete-form">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn" style="background-color: #dc3545; color: white; padding: 6px 12px; font-size: 13px;">Hapus Permanen</button>
+                                <button type="submit" class="btn btn-secondary">Hapus Permanen</button>
                             </form>
                         </div>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" style="text-align: center; color: #777;">Trash kosong.</td>
+                    <td colspan="5" class="text-center text-neutral-500">Trash kosong.</td>
                 </tr>
             @endforelse
         </tbody>

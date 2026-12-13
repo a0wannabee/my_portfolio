@@ -1,4 +1,4 @@
-{{-- View pagination custom portfolio (CSS di resources/css/app.css bagian Pagination) --}}
+{{-- View pagination custom portfolio (gaya di resources/css/app.css, bagian Pagination) --}}
 @if ($paginator->hasPages())
     <div class="pagination">
         {{-- Tombol sebelumnya --}}

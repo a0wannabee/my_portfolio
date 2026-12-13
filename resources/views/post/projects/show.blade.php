@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="form-container">
-    <h1 style="margin-top: 0; margin-bottom: 10px;">{{ $project->title }}</h1>
-    <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 20px;">
+    <h1>{{ $project->title }}</h1>
+    <p class="label-mono">
         Tanggal Dibuat: {{ $project->created_at }}
         &middot; Kategori: {{ $project->category?->name ?? '-' }}
         @if($project->technologies->isNotEmpty())
@@ -24,10 +24,10 @@
     <h2>Gallery</h2>
 
     @error('images')
-        <p style="color: #dc3545; font-size: 14px;">{{ $message }}</p>
+        <p class="!mb-0 mt-1 text-xs font-medium underline">{{ $message }}</p>
     @enderror
     @error('images.*')
-        <p style="color: #dc3545; font-size: 14px;">{{ $message }}</p>
+        <p class="!mb-0 mt-1 text-xs font-medium underline">{{ $message }}</p>
     @enderror
 
     <form action="{{ route('post.projects.images.store', $project) }}" method="POST" enctype="multipart/form-data" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
@@ -45,20 +45,20 @@
                         <form action="{{ route('post.projects.images.update', [$project, $img]) }}" method="POST" style="display: flex; gap: 6px; margin-bottom: 6px;">
                             @csrf
                             @method('PUT')
-                            <input type="text" name="caption" value="{{ $img->caption }}" placeholder="Caption" maxlength="255" style="flex: 1; min-width: 0; padding: 4px 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px;">
+                            <input type="text" name="caption" value="{{ $img->caption }}" placeholder="Caption" maxlength="255" class="flex-1 min-w-0 !py-1 !text-xs">
                             <button type="submit" class="btn btn-primary" style="padding: 4px 10px; font-size: 13px;">Simpan</button>
                         </form>
                         <form action="{{ route('post.projects.images.destroy', [$project, $img]) }}" method="POST" onsubmit="return confirm('Hapus gambar ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn" style="background-color: #dc3545; color: white; border: none; cursor: pointer; padding: 4px 10px; font-size: 13px;">Hapus</button>
+                            <button type="submit" class="btn btn-secondary">Hapus</button>
                         </form>
                     </div>
                 </div>
             @endforeach
         </div>
     @else
-        <p style="color: #6c757d; margin: 15px 0;">Belum ada gambar gallery.</p>
+        <p class="text-sm text-neutral-500">Belum ada gambar gallery.</p>
     @endif
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid #eee; padding-top: 20px;">
@@ -66,12 +66,12 @@
         <div style="display: flex; gap: 10px; align-items: center;">
             <a href="{{ route('post.projects.edit', $project->id) }}" class="btn" style="background-color: #28a745; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-weight: 500;">Edit</a>
             
-            <button type="button" onclick="confirmDelete()" class="btn" style="background-color: #dc3545; color: white; border: none; cursor: pointer; padding: 8px 16px; border-radius: 4px; font-weight: 500;">Hapus</button>
+            <button type="button" onclick="confirmDelete()" class="btn btn-secondary">Hapus</button>
         </div>
 
         <!-- Tombol Kembali -->
         <div>
-            <a href="{{ route('post.projects.index') }}" class="btn" style="background-color: #6c757d; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-weight: 500;">Kembali</a>
+            <a href="{{ route('post.projects.index') }}" class="btn btn-secondary">Kembali</a>
         </div>
     </div>
 

@@ -25,9 +25,9 @@
                     <td>{{ $contact->created_at->format('d M Y H:i') }}</td>
                     <td>
                         @if($contact->is_read)
-                            <span style="background:#d4edda; color:#155724; padding:2px 8px; border-radius:4px;">Sudah dibaca</span>
+                            <span class="tech-badge">Sudah dibaca</span>
                         @else
-                            <span style="background:#fff3cd; color:#856404; padding:2px 8px; border-radius:4px;">Belum dibaca</span>
+                            <span class="tech-badge !bg-brand-500 !text-white">Belum dibaca</span>
                         @endif
                     </td>
                     <td><a href="{{ route('post.contacts.show', $contact) }}" class="btn-detail">Buka</a></td>

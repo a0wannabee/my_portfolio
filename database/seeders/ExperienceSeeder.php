@@ -11,16 +11,28 @@ class ExperienceSeeder extends Seeder
     {
         $data = [
             [
-                'title' => 'Project Portfolio Laravel',
-                'organization' => 'Praktikum Pemrograman Web 2',
-                'period' => '2026',
-                'description' => 'Membangun website portfolio dengan Laravel: CRUD project, autentikasi, dashboard, upload thumbnail, dan gallery.',
+                'title' => 'Human Resources',
+                'organization' => 'ASSETS (Association of Software Engineering Technology Students)',
+                'period' => '2025 - sekarang',
+                'description' => 'Mengelola pengembangan internal dan sumber daya mahasiswa di Program Studi Teknologi Rekayasa Perangkat Lunak.',
             ],
             [
-                'title' => 'Tugas Kuliah Pemrograman Web',
-                'organization' => 'D-IV Teknologi Rekayasa Perangkat Lunak',
+                'title' => 'Anggota',
+                'organization' => 'UXGAMA KOMATIK',
+                'period' => '2025 - sekarang',
+                'description' => 'Aktif di komunitas UI/UX untuk meningkatkan standar visual dan pengalaman pengguna aplikasi.',
+            ],
+            [
+                'title' => 'UI Designer',
+                'organization' => 'Fakultas Sihir UGM (proyek mata kuliah pengembangan game)',
                 'period' => '2025',
-                'description' => 'Membuat halaman web statis dengan HTML dan CSS sebagai dasar sebelum memakai framework.',
+                'description' => 'Merancang layar antarmuka game pada proyek akhir semester.',
+            ],
+            [
+                'title' => 'Project Portfolio Laravel',
+                'organization' => 'Praktikum Pemrograman Web Lanjut',
+                'period' => '2026',
+                'description' => 'Membangun website portfolio dengan Laravel: CRUD project, autentikasi, dashboard, upload, REST API, cache, queue, dan testing.',
             ],
         ];
 

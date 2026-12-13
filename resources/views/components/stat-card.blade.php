@@ -1,6 +1,6 @@
-@props(['label', 'value', 'color' => '#2563eb'])
+@props(['label', 'value', 'color' => null])
 
-<div {{ $attributes->merge(['class' => 'stat-card']) }} style="border-top-color: {{ $color }};">
+<div {{ $attributes->merge(['class' => 'stat-card']) }}>
     <div class="stat-card-label">{{ $label }}</div>
-    <div class="stat-card-value" style="color: {{ $color }};">{{ $value }}</div>
+    <div class="stat-card-value">{{ $value }}</div>
 </div>

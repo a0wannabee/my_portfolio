@@ -25,7 +25,7 @@
 
             <div class="form-group">
                 <label for="category_id">Kategori</label>
-                <select name="category_id" id="category_id" required style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px;">
+                <select name="category_id" id="category_id" required>
                     <option value="">-- Pilih kategori --</option>
                     @foreach($categories as $c)
                         <option value="{{ $c->id }}" @selected((string) old('category_id') === (string) $c->id)>{{ $c->name }}</option>
@@ -45,7 +45,7 @@
 
             <div class="form-group">
                 <label for="status">Status</label>
-                <select name="status" id="status" required style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px;">
+                <select name="status" id="status" required>
                     <option value="draft" @selected(old('status', 'draft') === 'draft')>Draft</option>
                     <option value="published" @selected(old('status') === 'published')>Published</option>
                 </select>
@@ -89,7 +89,7 @@
                 <label for="thumbnail">Thumbnail (jpg/png/webp, min 400x300, maks 2 MB)</label>
                 <input type="file" name="thumbnail" id="thumbnail" accept="image/*">
                 @error('thumbnail')
-                    <p style="color: #dc3545; font-size: 14px;">{{ $message }}</p>
+                    <p class="!mb-0 mt-1 text-xs font-medium underline">{{ $message }}</p>
                 @enderror
             </div>
 

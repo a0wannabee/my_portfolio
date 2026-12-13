@@ -3,6 +3,7 @@
 @section('title', 'Projects - Portfolio')
 
 @section('content')
+    <p class="label-mono mb-4">Projects</p>
     <h1>Projects</h1>
 
     {{-- Form GET: semua pilihan masuk ke URL sebagai query string --}}
@@ -10,14 +11,14 @@
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari project...">
 
         <select name="category">
-            <option value="">Semua kategori</option>
+            <option value="">Kategori</option>
             @foreach ($categories as $c)
                 <option value="{{ $c->slug }}" @selected(request('category') === $c->slug)>{{ $c->name }}</option>
             @endforeach
         </select>
 
         <select name="technology">
-            <option value="">Semua teknologi</option>
+            <option value="">Teknologi</option>
             @foreach ($technologies as $t)
                 <option value="{{ $t->slug }}" @selected(request('technology') === $t->slug)>{{ $t->name }}</option>
             @endforeach
@@ -61,7 +62,7 @@
                 </div>
             </div>
         @empty
-            <p>Tidak ada project yang cocok.</p>
+            <p class="col-span-full bg-white p-6">Tidak ada project yang cocok.</p>
         @endforelse
     </div>
 

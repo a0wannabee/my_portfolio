@@ -10,7 +10,7 @@ class TechnologySeeder extends Seeder
 {
     public function run(): void
     {
-        $technologies = ['Laravel', 'PHP', 'MySQL', 'SQLite', 'JavaScript', 'Bootstrap', 'Tailwind CSS', 'Flutter'];
+        $technologies = ['Laravel', 'PHP', 'MySQL', 'SQLite', 'JavaScript', 'Bootstrap', 'Tailwind CSS', 'Flutter', 'Figma', 'Arduino', 'Docker', 'Blade'];
 
         foreach ($technologies as $name) {
             // slug diisi manual karena DatabaseSeeder memakai WithoutModelEvents

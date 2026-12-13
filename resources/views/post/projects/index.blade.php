@@ -6,7 +6,7 @@
     <h1>Daftar Project</h1>
 
     <!-- Ringkasan data (Retrieving Aggregates) -->
-    <p style="color: #555; margin-bottom: 15px;">
+    <p class="text-sm text-neutral-600">
         Total: <strong>{{ $totalProjects }}</strong> project
         &middot; Published: <strong>{{ $publishedProjects }}</strong>
         &middot; Di trash: <strong>{{ $trashedProjects }}</strong>
@@ -17,25 +17,25 @@
 
     <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
         <a href="{{ route('post.projects.create') }}" class="btn btn-primary">Tambah Project Baru</a>
-        <a href="{{ route('post.projects.trash') }}" class="btn" style="background-color: #6c757d; color: white;">Trash</a>
+        <a href="{{ route('post.projects.trash') }}" class="btn btn-secondary">Trash</a>
     </div>
 
     <!-- Pencarian & filter status (Local Scope) -->
     <form action="{{ route('post.projects.index') }}" method="GET" style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <input type="text" name="search" placeholder="Cari judul atau deskripsi..." value="{{ request('search') }}" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
-        <select name="status" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
+        <input type="text" name="search" placeholder="Cari judul atau deskripsi..." value="{{ request('search') }}">
+        <select name="status" onchange="this.form.submit()">
             <option value="">Semua Status</option>
             <option value="published" @selected(request('status') === 'published')>Published</option>
             <option value="draft" @selected(request('status') === 'draft')>Draft</option>
         </select>
-        <select name="per_page" onchange="this.form.submit()" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px;">
+        <select name="per_page" onchange="this.form.submit()">
             @foreach([5, 10, 25] as $jumlah)
                 <option value="{{ $jumlah }}" @selected($perPage === $jumlah)>{{ $jumlah }} per halaman</option>
             @endforeach
         </select>
         <button type="submit" class="btn btn-primary">Cari</button>
         @if(request()->hasAny(['search', 'status', 'per_page']))
-            <a href="{{ route('post.projects.index') }}" class="btn" style="background-color: #6c757d; color: white;">Reset</a>
+            <a href="{{ route('post.projects.index') }}" class="btn btn-secondary">Reset</a>
         @endif
     </form>
 
@@ -69,7 +69,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" style="text-align: center; color: #777;">Tidak ada project yang cocok.</td>
+                    <td colspan="7" class="text-center text-neutral-500">Tidak ada project yang cocok.</td>
                 </tr>
             @endforelse
         </tbody>

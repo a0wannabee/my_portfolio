@@ -16,7 +16,9 @@ class SkillSeeder extends Seeder
             'JavaScript' => 70,
             'MySQL' => 75,
             'Git & GitHub' => 70,
-            'UI Design (Figma)' => 60,
+            'UI/UX Design (Figma)' => 85,
+            'Game UI Design' => 75,
+            'Graphic Design' => 70,
         ];
 
         foreach ($skills as $name => $level) {

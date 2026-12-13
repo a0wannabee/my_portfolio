@@ -27,7 +27,7 @@
 
         <div class="form-group">
             <label for="category_id">Kategori</label>
-            <select name="category_id" id="category_id" required style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px;">
+            <select name="category_id" id="category_id" required>
                 <option value="">-- Pilih kategori --</option>
                 @foreach($categories as $c)
                     <option value="{{ $c->id }}" @selected((string) old('category_id', $project->category_id) === (string) $c->id)>{{ $c->name }}</option>
@@ -47,7 +47,7 @@
 
         <div class="form-group">
             <label for="status">Status</label>
-            <select name="status" id="status" required style="width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px;">
+            <select name="status" id="status" required>
                 <option value="draft" @selected(old('status', $project->status) === 'draft')>Draft</option>
                 <option value="published" @selected(old('status', $project->status) === 'published')>Published</option>
             </select>
@@ -94,16 +94,16 @@
             @endif
             <input type="file" name="thumbnail" id="thumbnail" accept="image/*">
             @error('thumbnail')
-                <p style="color: #dc3545; font-size: 14px;">{{ $message }}</p>
+                <p class="!mb-0 mt-1 text-xs font-medium underline">{{ $message }}</p>
             @enderror
         </div>
 
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-            <a href="{{ route('post.projects.index') }}" class="btn" style="background-color: #6c757d; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px;">Batal</a>
+            <a href="{{ route('post.projects.index') }}" class="btn btn-secondary">Batal</a>
             
             <!-- Form Delete yang disatukan layoutnya -->
-            <button type="button" onclick="confirmDelete()" class="btn" style="background-color: #dc3545; color: white; border: none; cursor: pointer; padding: 6px 12px; border-radius: 4px;">Hapus</button>
+            <button type="button" onclick="confirmDelete()" class="btn btn-secondary">Hapus</button>
         </div>
     </form>
 
