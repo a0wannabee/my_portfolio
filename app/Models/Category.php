@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class Category extends Model
 {
+    use HasFactory;
+
     protected $fillable = ['name', 'slug'];
 
     // Slug otomatis dari name, dipakai untuk filter di URL

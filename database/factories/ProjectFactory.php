@@ -42,7 +42,19 @@ class ProjectFactory extends Factory
             'short_description' => $judul . ' untuk kebutuhan sehari-hari',
             'status' => fake()->randomElement(['draft', 'published']),
             'project_date' => fake()->dateTimeBetween('-2 years', 'now')->format('Y-m-d'),
-            'category_id' => Category::inRandomOrder()->value('id'),
+            // P14: pakai kategori yang ada (seeder), kalau kosong (test) buat otomatis
+            'category_id' => Category::inRandomOrder()->value('id') ?? Category::factory(),
         ];
+    }
+
+    // P14: dua state supaya test tidak perlu menulis status berulang
+    public function published(): static
+    {
+        return $this->state(fn () => ['status' => 'published']);
+    }
+
+    public function draft(): static
+    {
+        return $this->state(fn () => ['status' => 'draft']);
     }
 }
