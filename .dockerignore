@@ -5,3 +5,4 @@ vendor
 public/build
 public/storage
 storage/logs/*.log
+bootstrap/cache/*.php

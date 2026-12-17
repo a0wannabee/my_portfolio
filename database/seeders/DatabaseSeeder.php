@@ -16,13 +16,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Cek dulu agar tidak error duplicate email saat db:seed dijalankan dua kali
-        if (! User::where('email', 'test@example.com')->exists()) {
-            User::factory()->create([
+        // Tanpa factory: Faker hanya ada di require-dev, sedangkan image Docker memakai --no-dev
+        User::updateOrCreate(
+            ['email' => 'test@example.com'],
+            [
                 'name' => 'Test User',
-                'email' => 'test@example.com',
-            ]);
-        }
+                'password' => Hash::make('password'),
+            ]
+        );
 
         // Akun admin untuk login (password wajib di-hash)
         User::updateOrCreate(

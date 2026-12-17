@@ -66,8 +66,7 @@ php artisan test
 ```bash
 cp .env.example .env        # isi DB_* dan APP_KEY, QUEUE_CONNECTION=database
 docker compose up -d --build
-docker compose exec app php artisan migrate --seed --force
-docker compose exec app php artisan storage:link
+docker compose exec -u www-data app php artisan migrate --seed --force
 docker compose ps           # app, queue, db harus running
 ```
 
