@@ -155,4 +155,4 @@ erDiagram
 
 ## Video UAS
 
-- Video demo dan bedah kode: <isi link setelah upload>
+- Video demo dan bedah kode: https://youtu.be/slgIyjEvebs?si=7o5OAB_EYqpxsewi
